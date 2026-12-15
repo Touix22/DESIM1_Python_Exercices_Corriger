@@ -5,6 +5,22 @@ cout_tempete = 8
 mana = int(input())
 sort = input()
 
-# TODO Retrouver le coût du sort choisi avec des conditions enchaînées.
-# TODO Traiter le choix inconnu et vérifier le mana disponible.
-# TODO Afficher l'état du sort et le mana restant.
+if sort == "etincelle":
+    cout = cout_etincelle
+elif sort == "glace":
+    cout = cout_glace
+elif sort == "tempete":
+    cout = cout_tempete
+else:
+    cout = None
+
+if cout is None:
+    etat = "inconnu"
+elif mana >= cout:
+    mana -= cout
+    etat = "lance"
+else:
+    etat = "mana insuffisant"
+
+print(f"Sort: {etat}")
+print(f"Mana: {mana}")

@@ -9,5 +9,7 @@ if sys.argv[1:2] == ["--objets"]:
 
 quantites = {}
 
-# TODO Parcourir les objets et mettre à jour le nombre associé à chaque nom.
-# TODO Afficher le dictionnaire des quantités.
+for objet in objets:
+    quantites[objet] = quantites.get(objet, 0) + 1
+
+print(quantites)

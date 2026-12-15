@@ -2,8 +2,7 @@ import sys
 
 
 def attaquer(cible, degats):
-    # TODO Modifier les PV de la cible sans descendre sous zéro.
-    pass
+    cible["pv"] = max(0, cible["pv"] - degats)
 
 
 def main():
@@ -14,8 +13,20 @@ def main():
     if len(sys.argv) > 1:
         lina["pv"], lina["attaque"], slime["pv"], slime["attaque"] = map(int, sys.argv[1:])
 
-    # TODO Jouer au plus quatre tours en utilisant attaquer.
-    # TODO Afficher le bilan de chaque tour et l'issue finale du duel.
+    for tour in range(1, 5):
+        attaquer(slime, lina["attaque"])
+        if slime["pv"] > 0:
+            attaquer(lina, slime["attaque"])
+        print(f"Tour {tour}: Lina {lina['pv']} PV, Slime {slime['pv']} PV")
+        if lina["pv"] == 0 or slime["pv"] == 0:
+            break
+
+    if slime["pv"] == 0:
+        print("Issue: Lina")
+    elif lina["pv"] == 0:
+        print("Issue: Slime")
+    else:
+        print("Issue: nul")
 
 
 if __name__ == "__main__":

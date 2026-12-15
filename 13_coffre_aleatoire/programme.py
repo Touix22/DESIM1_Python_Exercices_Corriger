@@ -5,14 +5,17 @@ objets = ["or", "potion", "gemme"]
 
 
 def ouvrir_coffre():
-    # TODO Renvoyer un nom d'objet choisi avec random.choice.
-    pass
+    return random.choice(objets)
 
 
 def main():
     quantites = {}
-    # TODO Ouvrir dix coffres et compter leurs contenus dans le dictionnaire.
-    # TODO Afficher le total pour chacun des trois objets.
+    for _ in range(10):
+        objet = ouvrir_coffre()
+        quantites[objet] = quantites.get(objet, 0) + 1
+
+    for objet in objets:
+        print(f"{objet}: {quantites.get(objet, 0)}")
 
 
 if __name__ == "__main__":

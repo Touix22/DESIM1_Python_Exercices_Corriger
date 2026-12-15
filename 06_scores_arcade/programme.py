@@ -3,13 +3,14 @@ import sys
 
 scores = [120, 450, 300, 450, 90]
 
-# Des arguments permettent d'essayer un autre historique.
 if len(sys.argv) > 1:
     scores = [int(score) for score in sys.argv[1:]]
 
-# TODO Afficher le dernier score, le meilleur et le classement demandé.
-# TODO Conserver l'ordre des parties dans la liste scores.
+print(f"Dernier: {scores[-1]}")
+print(f"Meilleur: {max(scores)}")
+print(f"Top: {sorted(scores, reverse=True)[:3]}")
 
 nouveau_score = int(input())
 
-# TODO Ajouter la nouvelle partie et afficher l'historique actualisé.
+scores.append(nouveau_score)
+print(f"Scores: {scores}")

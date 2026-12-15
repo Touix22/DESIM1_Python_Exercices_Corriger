@@ -1,6 +1,9 @@
 def deplacer(position, direction, largeur):
-    # TODO Calculer et renvoyer la position après la commande.
-    pass
+    if direction == "gauche" and position > 0:
+        return position - 1
+    if direction == "droite" and position < largeur - 1:
+        return position + 1
+    return position
 
 
 def main():
@@ -9,7 +12,8 @@ def main():
 
     for _ in range(5):
         direction = input()
-        # TODO Appeler deplacer, mémoriser le résultat et l'afficher.
+        position = deplacer(position, direction, largeur)
+        print(f"Position: {position}")
 
 
 if __name__ == "__main__":

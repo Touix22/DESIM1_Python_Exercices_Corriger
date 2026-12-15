@@ -1,5 +1,8 @@
 pv = int(input())
 degats = int(input())
 
-# TODO Calculer les PV restants en respectant la borne de zéro.
-# TODO Déterminer l'état du héros et afficher les deux lignes du contrat.
+pv = max(0, pv - degats)
+etat = "vivant" if pv > 0 else "KO"
+
+print(f"PV: {pv}")
+print(f"Etat: {etat}")

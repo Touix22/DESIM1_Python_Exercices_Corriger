@@ -2,8 +2,7 @@ import sys
 
 
 def meme_case(joueur, objet):
-    # TODO Comparer les deux positions et renvoyer un booléen.
-    pass
+    return joueur[0] == objet[0] and joueur[1] == objet[1]
 
 
 def main():
@@ -20,8 +19,14 @@ def main():
     if len(sys.argv) > 1:
         joueur = (int(sys.argv[1]), int(sys.argv[2]))
 
-    # TODO Utiliser meme_case pour chaque objet et afficher les objets ramassés.
-    # TODO Afficher le message prévu si aucun objet n'est ramassé.
+    ramasse = False
+    for nom, position in objets:
+        if meme_case(joueur, position):
+            print(f"Ramasse: {nom}")
+            ramasse = True
+
+    if not ramasse:
+        print("Aucun objet")
 
 
 if __name__ == "__main__":

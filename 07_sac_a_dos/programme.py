@@ -9,6 +9,12 @@ if len(sys.argv) > 1:
     objet_a_essayer = sys.argv[1]
     sac = sys.argv[2:]
 
-# TODO Ramasser une potion et afficher le sac.
-# TODO Utiliser une potion et afficher le sac.
-# TODO Essayer d'utiliser objet_a_essayer et afficher le sac.
+sac.append("potion")
+print(f"Apres ramassage: {sac}")
+
+sac.remove("potion")
+print(f"Apres utilisation: {sac}")
+
+if objet_a_essayer in sac:
+    sac.remove(objet_a_essayer)
+print(f"Apres essai: {sac}")

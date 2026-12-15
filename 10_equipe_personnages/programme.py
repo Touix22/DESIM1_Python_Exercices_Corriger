@@ -17,5 +17,9 @@ if len(sys.argv) > 1:
 
 total_pv = 0
 
-# TODO Parcourir l'équipe et afficher les personnages vivants.
-# TODO Cumuler leurs PV et afficher le total.
+for personnage in equipe:
+    if personnage["pv"] > 0:
+        print(f"Vivant: {personnage['nom']} ({personnage['pv']} PV)")
+        total_pv += personnage["pv"]
+
+print(f"Total PV: {total_pv}")

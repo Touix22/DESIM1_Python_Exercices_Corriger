@@ -507,11 +507,7 @@ def verifier_cas(source, cas):
     return None
 
 
-def main():
-    analyseur = argparse.ArgumentParser(description="Vérifier un exercice Python DESIM1.")
-    analyseur.add_argument("exercice", choices=EXERCICES, help="numéro de l'exercice")
-    exercice = analyseur.parse_args().exercice
-
+def verifier_exercice(exercice):
     dossier, cas_exercice = EXERCICES[exercice]
     source = RACINE / dossier / "programme.py"
 
@@ -531,7 +527,27 @@ def main():
                 print(f"  {ligne}")
 
     print(f"\n{reussis}/{len(cas_exercice)} cas réussis.")
-    return 0 if reussis == len(cas_exercice) else 1
+    return reussis == len(cas_exercice)
+
+
+def main():
+    analyseur = argparse.ArgumentParser(description="Vérifier les exercices Python DESIM1.")
+    analyseur.add_argument(
+        "exercice", choices=(*EXERCICES, "all"), help="numéro de l'exercice ou all pour tous les vérifier"
+    )
+    exercice = analyseur.parse_args().exercice
+
+    if exercice != "all":
+        return 0 if verifier_exercice(exercice) else 1
+
+    reussis = 0
+    for numero in EXERCICES:
+        print(f"\n=== Exercice {numero} ===")
+        if verifier_exercice(numero):
+            reussis += 1
+
+    print(f"\n{reussis}/{len(EXERCICES)} exercices réussis.")
+    return 0 if reussis == len(EXERCICES) else 1
 
 
 if __name__ == "__main__":

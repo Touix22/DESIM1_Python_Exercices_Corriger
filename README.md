@@ -23,6 +23,8 @@ Chaque exercice contient son énoncé et un `programme.py` à compléter et à e
 | [17 — Enregistrer un score](17_enregistrer_score/README.md) | `python verifier.py 17` |
 | [18 — Sauvegarder et reprendre une partie](18_sauvegarde_partie/README.md) | `python verifier.py 18` |
 
+Pour vérifier tous les exercices, lance `python verifier.py all` depuis la racine. Le bilan final compte un exercice comme réussi lorsque tous ses cas passent. Sous Windows, tu peux aussi lancer `py -E verifier.py all`.
+
 Le vérificateur affiche le résultat de chaque cas et renvoie un code de sortie non nul si un cas échoue. Il exécute ou importe une copie du programme dans un nouveau processus et un nouveau dossier temporaire à chaque essai, avec un délai de cinq secondes. Pour les exercices 16 à 18, il y prépare les fichiers nécessaires et contrôle ceux que le programme crée ou modifie. Les fichiers des dossiers d’exercice servent aux essais manuels.
 
 Sous Windows, tu peux aussi utiliser `py -E` à la place de `python`, par exemple `py -E verifier.py 3`. L’option `-E` ignore notamment `PYTHONHOME` et `PYTHONPATH`, qui peuvent mélanger des fichiers de plusieurs installations de Python. Le vérificateur applique la même option aux programmes qu’il lance.
